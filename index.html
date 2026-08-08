@@ -1328,6 +1328,71 @@ main {
    CALENDAR
 ========================================================= */
 
+.card.fullscreen-card {
+
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 1000;
+
+  border-radius: 0;
+
+  max-height: 100vh;
+
+  overflow-y: auto;
+
+  margin: 0;
+}
+
+.card.fullscreen-card .card-title {
+
+  position: sticky;
+
+  top: 0;
+
+  background: rgba(255,255,255,.95);
+
+  backdrop-filter: blur(20px);
+
+  padding-bottom: 15px;
+
+  z-index: 10;
+}
+
+.fullscreen-btn {
+
+  border: none;
+
+  width: 36px;
+  height: 36px;
+
+  border-radius: 10px;
+
+  background: #eef2ff;
+
+  color: #6366f1;
+
+  cursor: pointer;
+
+  font-size: 16px;
+
+  transition: .2s;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+.fullscreen-btn:hover {
+
+  transform: scale(1.05);
+
+  background: #e0e7ff;
+}
+
 .calendar-controls {
 
   display: flex;
@@ -1406,23 +1471,51 @@ main {
 
   position: relative;
 
-  min-height: 55px;
+  min-height: 75px;
 
   display: flex;
 
+  flex-direction: column;
+
   align-items: center;
 
-  justify-content: center;
+  justify-content: flex-start;
 
   border-radius: 13px;
 
   cursor: pointer;
 
-  font-size: 13px;
+  font-size: 15px;
+
+  font-weight: 600;
 
   transition:
     transform .2s,
     background .2s;
+
+  padding: 5px 3px;
+}
+
+.day-date {
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+  margin-bottom: 3px;
+}
+
+.day-indicators {
+
+  display: flex;
+
+  gap: 2px;
+
+  font-size: 12px;
+
+  flex-wrap: wrap;
+
+  justify-content: center;
 }
 
 .day:hover {
@@ -1458,28 +1551,29 @@ main {
     rgba(99,102,241,.28);
 }
 
-.holiday-dot {
-
-  position: absolute;
-
-  bottom: 5px;
-
-  width: 5px;
-  height: 5px;
-
-  border-radius: 50%;
-
-  background:
-    var(--orange);
-}
-
 .day.holiday-day {
 
   background:
     rgba(245,158,11,.08);
 }
 
+.day.celebration-day {
+
+  background:
+    rgba(168,85,247,.08);
+}
+
 .day.today.holiday-day {
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--primary),
+      var(--primary2)
+    );
+}
+
+.day.today.celebration-day {
 
   background:
     linear-gradient(
@@ -1525,6 +1619,36 @@ main {
 }
 
 .holiday-tag:hover {
+
+  transform:
+    translateY(-2px);
+}
+
+.celebration-tag {
+
+  padding:
+    7px 10px;
+
+  border-radius: 10px;
+
+  background:
+    #f3e8ff;
+
+  border:
+    1px solid
+    #e9d5ff;
+
+  color:
+    #6b21a8;
+
+  font-size: 11px;
+
+  cursor: pointer;
+
+  transition: .2s;
+}
+
+.celebration-tag:hover {
 
   transform:
     translateY(-2px);
@@ -2246,8 +2370,21 @@ footer {
   }
 
   .day {
-    min-height: 43px;
-    font-size: 11px;
+    min-height: 60px;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 2px;
+  }
+
+  .day-date {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .day-indicators {
+    gap: 1px;
+    font-size: 10px;
   }
 
   .month-name {
@@ -2258,6 +2395,12 @@ footer {
   .birthday-upcoming {
     grid-template-columns:
       repeat(auto-fill, minmax(140px, 1fr));
+  }
+
+  .fullscreen-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
   }
 
 }
@@ -2285,7 +2428,7 @@ footer {
 
   <div class="splash-title">
     WELCOME TO<br>
-    AAYAN'S PROJECT 🚀
+    HOME APP 🏠
   </div>
 
   <div class="splash-sub">
@@ -2634,7 +2777,7 @@ footer {
      CALENDAR
 ========================================================= -->
 
-<section class="card">
+<section class="card" id="calendar-section">
 
   <div class="card-title">
 
@@ -2651,7 +2794,13 @@ footer {
     </div>
 
 
-    <div class="calendar-controls">
+    <div style="display:flex;align-items:center;gap:10px">
+
+      <button class="fullscreen-btn" onclick="toggleFullscreen('calendar-section')" title="Full Screen Calendar">
+        ⛶
+      </button>
+
+      <div class="calendar-controls">
 
       <button onclick="changeMonth(-1)">
         ‹
@@ -2669,6 +2818,8 @@ footer {
       <button onclick="goToday()">
         ●
       </button>
+
+      </div>
 
     </div>
 
@@ -2713,7 +2864,7 @@ footer {
   <!-- TODO -->
 
   <div class="card"
-       style="margin-top:0">
+       style="margin-top:0" id="todo-section">
 
     <div class="card-title">
 
@@ -2728,6 +2879,10 @@ footer {
         </h2>
 
       </div>
+
+      <button class="fullscreen-btn" onclick="toggleFullscreen('todo-section')" title="Full Screen">
+        ⛶
+      </button>
 
     </div>
 
@@ -2759,7 +2914,7 @@ footer {
   <!-- SHOPPING -->
 
   <div class="card"
-       style="margin-top:0">
+       style="margin-top:0" id="shopping-section">
 
     <div class="card-title">
 
@@ -2774,6 +2929,10 @@ footer {
         </h2>
 
       </div>
+
+      <button class="fullscreen-btn" onclick="toggleFullscreen('shopping-section')" title="Full Screen">
+        ⛶
+      </button>
 
     </div>
 
@@ -2808,7 +2967,7 @@ footer {
      REMINDERS
 ========================================================= -->
 
-<section class="card">
+<section class="card" id="reminders-section">
 
   <div class="card-title">
 
@@ -2823,6 +2982,10 @@ footer {
       </h2>
 
     </div>
+
+    <button class="fullscreen-btn" onclick="toggleFullscreen('reminders-section')" title="Full Screen">
+      ⛶
+    </button>
 
   </div>
 
@@ -2860,7 +3023,7 @@ footer {
      BIRTHDAYS & ANNIVERSARIES
 ========================================================= -->
 
-<section class="card">
+<section class="card" id="birthday-section">
 
   <div class="card-title">
 
@@ -2875,6 +3038,10 @@ footer {
       </h2>
 
     </div>
+
+    <button class="fullscreen-btn" onclick="toggleFullscreen('birthday-section')" title="Full Screen">
+      ⛶
+    </button>
 
   </div>
 
@@ -2956,6 +3123,196 @@ if ("serviceWorker" in navigator) {
     });
 
 }
+
+
+/* =========================================================
+   FULLSCREEN TOGGLE
+========================================================= */
+
+function toggleFullscreen(
+  elementId
+) {
+
+  const element =
+    document.getElementById(
+      elementId
+    );
+
+  if (!element)
+    return;
+
+
+  element.classList.toggle(
+    "fullscreen-card"
+  );
+
+  if (
+    element.classList.contains(
+      "fullscreen-card"
+    )
+  ) {
+
+    document.body.style.overflow =
+      "hidden";
+
+  } else {
+
+    document.body.style.overflow =
+      "auto";
+
+  }
+
+}
+
+
+/* =========================================================
+   NOTIFICATION SYSTEM
+========================================================= */
+
+function showNotification(
+  title,
+  message,
+  icon = "ℹ️",
+  duration = 5000
+) {
+
+  const container =
+    document.getElementById(
+      "notificationContainer"
+    ) ||
+    (() => {
+
+      const div =
+        document.createElement(
+          "div"
+        );
+
+      div.id =
+        "notificationContainer";
+
+      div.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 10000;
+        max-width: 400px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      `;
+
+      document.body.appendChild(div);
+
+      return div;
+
+    })();
+
+
+  const notification =
+    document.createElement("div");
+
+  notification.style.cssText = `
+    padding: 16px;
+    background: rgba(255,255,255,.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(15,23,42,.15);
+    animation: slideIn .3s ease;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  `;
+
+  notification.innerHTML = `
+
+    <div style="display:flex;align-items:flex-start;gap:12px">
+
+      <span style="font-size:24px;flex-shrink:0">
+        ${icon}
+      </span>
+
+      <div style="flex:1;min-width:0">
+
+        <div style="font-weight:800;color:#0f172a;margin-bottom:4px">
+          ${title}
+        </div>
+
+        <div style="color:#64748b;font-size:13px">
+          ${message}
+        </div>
+
+      </div>
+
+      <button onclick="this.parentElement.parentElement.remove()" style="border:none;background:none;cursor:pointer;color:#94a3b8;font-size:18px;padding:0">
+        ×
+      </button>
+
+    </div>
+
+  `;
+
+  container.appendChild(
+    notification
+  );
+
+
+  if (duration > 0) {
+
+    setTimeout(
+      () => {
+
+        notification.style.animation =
+          "slideOut .3s ease";
+
+        setTimeout(
+          () => {
+
+            notification.remove();
+
+          },
+          300
+        );
+
+      },
+      duration
+    );
+
+  }
+
+}
+
+
+/* Add animation styles */
+
+const style =
+  document.createElement("style");
+
+style.textContent = `
+
+  @keyframes slideIn {
+    from {
+      transform: translateX(400px);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideOut {
+    from {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateX(400px);
+      opacity: 0;
+    }
+  }
+
+`;
+
+document.head.appendChild(style);
 
 
 /* =========================================================
@@ -3718,6 +4075,52 @@ function getHoliday(
 }
 
 
+function getCelebration(
+  monthString,
+  dayString
+) {
+
+  const month =
+    parseInt(monthString);
+
+  const day =
+    parseInt(dayString);
+
+
+  const bdayMatches =
+    birthdays.filter(
+      b =>
+        b.month === month &&
+        b.day === day
+    );
+
+
+  const annivMatches =
+    anniversaries.filter(
+      a =>
+        a.month === month &&
+        a.day === day
+    );
+
+
+  return [
+    ...bdayMatches.map(
+      b => ({
+        ...b,
+        type: "birthday"
+      })
+    ),
+    ...annivMatches.map(
+      a => ({
+        ...a,
+        type: "anniversary"
+      })
+    )
+  ];
+
+}
+
+
 function renderCalendar() {
 
   const year =
@@ -3811,9 +4214,6 @@ function renderCalendar() {
     div.className =
       "day";
 
-    div.textContent =
-      d;
-
 
     const monthString =
       String(month + 1)
@@ -3832,6 +4232,12 @@ function renderCalendar() {
     const holiday =
       getHoliday(dateString);
 
+    const celebration =
+      getCelebration(
+        monthString,
+        dayString
+      );
+
 
     if (
       d === today.getDate() &&
@@ -3846,23 +4252,40 @@ function renderCalendar() {
     }
 
 
+    /* Build date element */
+
+    div.innerHTML = `
+      <div class="day-date">${d}</div>
+      <div class="day-indicators">
+    `;
+
+
     if (holiday.length) {
 
       div.classList.add(
         "holiday-day"
       );
 
+      holiday.forEach(
+        h => {
 
-      const dot =
-        document.createElement(
-          "span"
-        );
+          const badge =
+            document.createElement(
+              "span"
+            );
 
-      dot.className =
-        "holiday-dot";
+          badge.textContent =
+            "🏖️";
 
-      div.appendChild(dot);
+          badge.style.cssText =
+            "font-size: 11px; line-height: 1; background: rgba(245,158,11,.15); padding: 2px 4px; border-radius: 4px; display: inline-block;";
 
+          div.querySelector(
+            ".day-indicators"
+          ).appendChild(badge);
+
+        }
+      );
 
       div.title =
         holiday
@@ -3875,11 +4298,65 @@ function renderCalendar() {
     }
 
 
+    if (celebration.length) {
+
+      div.classList.add(
+        "celebration-day"
+      );
+
+      celebration.forEach(
+        c => {
+
+          const badge =
+            document.createElement(
+              "span"
+            );
+
+          badge.textContent =
+            c.emoji;
+
+          badge.style.cssText =
+            "font-size: 11px; line-height: 1; background: rgba(168,85,247,.15); padding: 2px 4px; border-radius: 4px; display: inline-block;";
+
+          div.querySelector(
+            ".day-indicators"
+          ).appendChild(badge);
+
+        }
+      );
+
+      const celebText =
+        celebration
+        .map(
+          c =>
+            c.type === "birthday"
+              ? `🎂 ${c.name}'s Birthday`
+              : `💍 ${c.couple}'s Anniversary`
+        )
+        .join("\n");
+
+
+      div.title =
+        (div.title
+          ? div.title + "\n"
+          : ""
+        ) + celebText;
+
+    }
+
+
+    div.innerHTML +=
+      "</div>";
+
+
     div.addEventListener(
       "click",
       () => {
 
-        if (!holiday.length) {
+        if (
+          !holiday.length &&
+          !celebration.length
+        ) {
 
           alert(
             dateString
@@ -3889,14 +4366,42 @@ function renderCalendar() {
 
         }
 
-        alert(
-          holiday
-          .map(
-            h =>
-              `${h.country} ${h.name}`
-          )
-          .join("\n")
-        );
+
+        let message = "";
+
+        if (holiday.length) {
+
+          message +=
+            "🏖️ HOLIDAYS:\n" +
+            holiday
+            .map(
+              h =>
+                `${h.country} ${h.name}`
+            )
+            .join("\n");
+
+        }
+
+        if (celebration.length) {
+
+          if (message)
+            message += "\n\n";
+
+
+          message +=
+            "🎉 CELEBRATIONS:\n" +
+            celebration
+            .map(
+              c =>
+                c.type === "birthday"
+                  ? `🎂 ${c.name}'s Birthday`
+                  : `💑 ${c.couple}'s Anniversary`
+            )
+            .join("\n");
+
+        }
+
+        alert(message);
 
       }
     );
@@ -3952,7 +4457,7 @@ function renderHolidayTags() {
     calendarDate.getMonth();
 
 
-  const tags =
+  const holidayTags =
     holidays.filter(
       h => {
 
@@ -3970,6 +4475,35 @@ function renderHolidayTags() {
     );
 
 
+  const celebrationTags = [
+
+    ...birthdays
+      .filter(
+        b => b.month === month + 1
+      )
+      .map(
+        b => ({
+          emoji: b.emoji,
+          text: `${b.emoji} ${b.name}'s Birthday`,
+          type: "birthday"
+        })
+      ),
+
+    ...anniversaries
+      .filter(
+        a => a.month === month + 1
+      )
+      .map(
+        a => ({
+          emoji: a.emoji,
+          text: `${a.emoji} ${a.couple}'s Anniversary`,
+          type: "anniversary"
+        })
+      )
+
+  ];
+
+
   const container =
     document.getElementById(
       "holidayList"
@@ -3979,11 +4513,14 @@ function renderHolidayTags() {
   container.innerHTML = "";
 
 
-  if (!tags.length) {
+  if (
+    !holidayTags.length &&
+    !celebrationTags.length
+  ) {
 
     container.innerHTML =
       `<span class="holiday-tag">
-        No listed holidays this month
+        No events this month
        </span>`;
 
     return;
@@ -3991,7 +4528,7 @@ function renderHolidayTags() {
   }
 
 
-  tags.forEach(
+  holidayTags.forEach(
     holiday => {
 
       const tag =
@@ -4004,6 +4541,26 @@ function renderHolidayTags() {
 
       tag.textContent =
         `${holiday.country} ${holiday.name}`;
+
+      container.appendChild(tag);
+
+    }
+  );
+
+
+  celebrationTags.forEach(
+    celebration => {
+
+      const tag =
+        document.createElement(
+          "span"
+        );
+
+      tag.className =
+        "celebration-tag";
+
+      tag.textContent =
+        celebration.text;
 
       container.appendChild(tag);
 
@@ -4093,6 +4650,13 @@ function addTodo() {
   saveTodos();
 
   renderTodos();
+
+  showNotification(
+    "✅ Task Added",
+    value,
+    "✓",
+    3000
+  );
 
 }
 
@@ -4278,6 +4842,13 @@ function addShopping() {
 
   renderShopping();
 
+  showNotification(
+    "🛒 Item Added",
+    value,
+    "🛒",
+    3000
+  );
+
 }
 
 
@@ -4456,8 +5027,11 @@ function addReminder() {
     !time
   ) {
 
-    alert(
-      "Please enter the reminder, date and time."
+    showNotification(
+      "⚠️ Incomplete",
+      "Please enter reminder, date and time",
+      "⚠️",
+      3000
     );
 
     return;
@@ -4482,10 +5056,24 @@ function addReminder() {
     "reminderTitle"
   ).value = "";
 
+  document.getElementById(
+    "reminderDate"
+  ).value = "";
+
+  document.getElementById(
+    "reminderTime"
+  ).value = "";
 
   saveReminders();
 
   renderReminders();
+
+  showNotification(
+    "🔔 Reminder Set",
+    `${title} on ${date} at ${time}`,
+    "🔔",
+    3000
+  );
 
 }
 
@@ -4796,11 +5384,11 @@ const birthdays = [
 ];
 
 const anniversaries = [
-  { couple: "Hyder & Asma", month: 8, day: 3, emoji: "💑" },
-  { couple: "Nannaba & Nannimi", month: 5, day: 9, emoji: "👫" },
-  { couple: "Haji & Shabbu", month: 12, day: 29, emoji: "👫" },
-  { couple: "Rafi & Ruksana", month: 12, day: 17, emoji: "👫" },
-  { couple: "Imtiyaz & Ruhi", month: 12, day: 16, emoji: "💑" }
+  { couple: "Hyder & Asma", month: 8, day: 3, emoji: "�" },
+  { couple: "Nannaba & Nannimi", month: 5, day: 9, emoji: "💍" },
+  { couple: "Haji & Shabbu", month: 12, day: 29, emoji: "💍" },
+  { couple: "Rafi & Ruksana", month: 12, day: 17, emoji: "💍" },
+  { couple: "Imtiyaz & Ruhi", month: 12, day: 16, emoji: "💍" }
 ];
 
 
@@ -5098,6 +5686,134 @@ renderBirthdays();
 
 setInterval(
   renderBirthdays,
+  60000
+);
+
+
+/* =========================================================
+   BIRTHDAY/ANNIVERSARY NOTIFICATIONS
+========================================================= */
+
+let celebrationNotificationSent =
+  new Set();
+
+
+function checkCelebrationNotifications() {
+
+  const today =
+    new Date();
+
+  const currentMonth =
+    today.getMonth() + 1;
+
+  const currentDay =
+    today.getDate();
+
+
+  birthdays.forEach(
+    bday => {
+
+      if (
+        bday.month === currentMonth &&
+        bday.day === currentDay
+      ) {
+
+        const key =
+          `bday-${bday.name}-${today.getFullYear()}`;
+
+
+        if (
+          !celebrationNotificationSent.has(key)
+        ) {
+
+          showNotification(
+            "🎂 Birthday!",
+            `🎉 Today is ${bday.name}'s birthday!`,
+            "🎂",
+            10000
+          );
+
+          celebrationNotificationSent.add(key);
+
+          if (
+            "Notification" in window &&
+            Notification.permission === "granted"
+          ) {
+
+            new Notification(
+              "🎂 Happy Birthday!",
+              {
+                body:
+                  `🎉 It's ${bday.name}'s birthday today!`,
+                icon: "🎂"
+              }
+            );
+
+          }
+
+        }
+
+      }
+
+    }
+  );
+
+
+  anniversaries.forEach(
+    anniv => {
+
+      if (
+        anniv.month === currentMonth &&
+        anniv.day === currentDay
+      ) {
+
+        const key =
+          `anniv-${anniv.couple}-${today.getFullYear()}`;
+
+
+        if (
+          !celebrationNotificationSent.has(key)
+        ) {
+
+          showNotification(
+            "💍 Anniversary!",
+            `💕 Today is ${anniv.couple}'s anniversary!`,
+            "💍",
+            10000
+          );
+
+          celebrationNotificationSent.add(key);
+
+          if (
+            "Notification" in window &&
+            Notification.permission === "granted"
+          ) {
+
+            new Notification(
+              "💍 Anniversary!",
+              {
+                body:
+                  `💕 Happy anniversary to ${anniv.couple}!`,
+                icon: "💍"
+              }
+            );
+
+          }
+
+        }
+
+      }
+
+    }
+  );
+
+}
+
+
+checkCelebrationNotifications();
+
+setInterval(
+  checkCelebrationNotifications,
   60000
 );
 
