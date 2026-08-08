@@ -1,0 +1,5186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<meta name="theme-color" content="#6366f1">
+
+<meta name="description" content="A beautiful family dashboard with live clocks, weather, calendar, tasks, birthdays, and reminders">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<meta name="apple-mobile-web-app-title" content="Home Hub">
+
+<link rel="manifest" href="manifest.json">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%236366f1' width='192' height='192' rx='45'/><text x='50%' y='50%' text-anchor='middle' dy='.3em' fill='white' font-size='60' font-weight='bold'>🏠</text></svg>">
+
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect fill='%236366f1' width='180' height='180' rx='40'/><text x='50%' y='50%' text-anchor='middle' dy='.3em' fill='white' font-size='60' font-weight='bold'>🏠</text></svg>">
+
+<title>Aayan's Home Hub ✨</title>
+
+<style>
+
+/* =========================================================
+   PREMIUM DESIGN SYSTEM
+========================================================= */
+
+:root {
+
+  --primary: #6366f1;
+  --primary2: #8b5cf6;
+  --cyan: #06b6d4;
+
+  --green: #22c55e;
+  --orange: #f59e0b;
+  --red: #ef4444;
+
+  --text: #0f172a;
+  --muted: #64748b;
+
+  --glass: rgba(255,255,255,.64);
+  --glass-strong: rgba(255,255,255,.78);
+
+  --border: rgba(255,255,255,.8);
+
+  --shadow:
+    0 20px 60px rgba(15,23,42,.10);
+
+  --radius: 24px;
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Arial,
+    sans-serif;
+
+  color: var(--text);
+
+  min-height: 100vh;
+
+  overflow-x: hidden;
+
+  background:
+
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(99,102,241,.20),
+      transparent 30%
+    ),
+
+    radial-gradient(
+      circle at 90% 20%,
+      rgba(6,182,212,.16),
+      transparent 30%
+    ),
+
+    linear-gradient(
+      135deg,
+      #f8fafc,
+      #eef2ff,
+      #f5f3ff
+    );
+}
+
+
+/* =========================================================
+   ANIMATED BACKGROUND
+========================================================= */
+
+.bg-orb {
+
+  position: fixed;
+
+  width: 350px;
+  height: 350px;
+
+  border-radius: 50%;
+
+  filter: blur(90px);
+
+  opacity: .22;
+
+  pointer-events: none;
+
+  z-index: -2;
+
+  animation:
+    orbFloat 12s ease-in-out infinite alternate;
+}
+
+.orb1 {
+  background: #6366f1;
+  left: -120px;
+  top: 10%;
+}
+
+.orb2 {
+  background: #06b6d4;
+  right: -130px;
+  top: 45%;
+
+  animation-delay: 2s;
+}
+
+.orb3 {
+  background: #a855f7;
+  left: 35%;
+  bottom: -180px;
+
+  animation-delay: 4s;
+}
+
+@keyframes orbFloat {
+
+  from {
+    transform:
+      translate3d(0,0,0)
+      scale(1);
+  }
+
+  to {
+    transform:
+      translate3d(80px,-50px,0)
+      scale(1.18);
+  }
+}
+
+
+/* =========================================================
+   SPLASH SCREEN
+========================================================= */
+
+#splash {
+
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 9999;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  text-align: center;
+
+  color: white;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(99,102,241,.3),
+      #070b17 70%
+    );
+
+  backdrop-filter:
+    blur(25px);
+
+  transition:
+    opacity .9s ease,
+    visibility .9s ease;
+}
+
+.splash-title {
+
+  font-size:
+    clamp(30px,6vw,65px);
+
+  font-weight: 900;
+
+  letter-spacing: 2px;
+
+  text-shadow:
+    0 0 15px rgba(255,255,255,.7),
+    0 0 40px rgba(99,102,241,.8),
+    0 0 80px rgba(139,92,246,.6);
+
+  animation:
+    splashIn 1.2s cubic-bezier(.2,.8,.2,1);
+}
+
+.splash-sub {
+
+  margin-top: 14px;
+
+  color:
+    rgba(255,255,255,.65);
+
+  animation:
+    fadeUp 1.5s ease;
+}
+
+.loader {
+
+  width: 190px;
+
+  height: 4px;
+
+  margin-top: 28px;
+
+  overflow: hidden;
+
+  border-radius: 20px;
+
+  background:
+    rgba(255,255,255,.12);
+}
+
+.loader::after {
+
+  content: "";
+
+  display: block;
+
+  width: 40%;
+
+  height: 100%;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      90deg,
+      #6366f1,
+      #a855f7,
+      #06b6d4
+    );
+
+  animation:
+    loaderMove 2s infinite;
+}
+
+@keyframes loaderMove {
+
+  from {
+    transform: translateX(-120%);
+  }
+
+  to {
+    transform: translateX(380%);
+  }
+}
+
+@keyframes splashIn {
+
+  from {
+    opacity: 0;
+    transform:
+      scale(.6)
+      translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform:
+      scale(1)
+      translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+
+  from {
+    opacity: 0;
+    transform:
+      translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform:
+      translateY(0);
+  }
+}
+
+
+/* =========================================================
+   APP
+========================================================= */
+
+#app {
+
+  opacity: 0;
+
+  transition:
+    opacity 1s ease;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+header {
+
+  position: sticky;
+
+  top: 0;
+
+  z-index: 100;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding:
+    14px 7%;
+
+  background:
+    rgba(255,255,255,.62);
+
+  backdrop-filter:
+    blur(20px);
+
+  border-bottom:
+    1px solid
+    rgba(255,255,255,.8);
+}
+
+.logo {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  font-size: 20px;
+
+  font-weight: 850;
+}
+
+.logo-box {
+
+  width: 40px;
+  height: 40px;
+
+  display: grid;
+
+  place-items: center;
+
+  border-radius: 13px;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--primary),
+      var(--primary2)
+    );
+
+  box-shadow:
+    0 10px 25px
+    rgba(99,102,241,.3);
+}
+
+.profile {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding:
+    6px 13px 6px 6px;
+
+  border-radius: 30px;
+
+  background:
+    rgba(255,255,255,.72);
+
+  border:
+    1px solid
+    rgba(255,255,255,.9);
+
+  font-size: 13px;
+
+  font-weight: 650;
+}
+
+.avatar {
+
+  width: 32px;
+  height: 32px;
+
+  display: grid;
+
+  place-items: center;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      135deg,
+      #fde68a,
+      #fca5a5
+    );
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+main {
+
+  width: min(1200px, 88%);
+
+  margin: auto;
+
+  padding:
+    45px 0 70px;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 42px;
+
+  border-radius: 30px;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      #4338ca,
+      #6366f1 45%,
+      #8b5cf6 75%,
+      #06b6d4
+    );
+
+  box-shadow:
+    0 30px 75px
+    rgba(79,70,229,.27);
+
+  animation:
+    fadeUp .8s ease;
+}
+
+.hero::before {
+
+  content: "";
+
+  position: absolute;
+
+  width: 320px;
+  height: 320px;
+
+  border-radius: 50%;
+
+  right: -100px;
+  top: -170px;
+
+  background:
+    rgba(255,255,255,.13);
+
+  animation:
+    heroFloat 8s ease-in-out infinite alternate;
+}
+
+.hero::after {
+
+  content: "";
+
+  position: absolute;
+
+  width: 180px;
+  height: 180px;
+
+  border-radius: 50%;
+
+  right: 180px;
+  bottom: -120px;
+
+  background:
+    rgba(255,255,255,.08);
+}
+
+@keyframes heroFloat {
+
+  to {
+    transform:
+      translate(-30px,40px)
+      scale(1.15);
+  }
+}
+
+.hero-content {
+
+  position: relative;
+
+  z-index: 2;
+}
+
+.hero h1 {
+
+  font-size:
+    clamp(32px,5vw,52px);
+
+  letter-spacing: -2px;
+
+  margin-bottom: 10px;
+}
+
+.hero p {
+
+  max-width: 600px;
+
+  opacity: .85;
+}
+
+.date-pill {
+
+  display: inline-flex;
+
+  margin-top: 22px;
+
+  padding:
+    9px 15px;
+
+  border-radius: 30px;
+
+  background:
+    rgba(255,255,255,.14);
+
+  backdrop-filter:
+    blur(10px);
+
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   CLOCK SECTION
+========================================================= */
+
+.clocks {
+
+  display: grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap: 20px;
+
+  margin-top: 22px;
+}
+
+.clock {
+
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 27px;
+
+  border-radius: 26px;
+
+  background:
+    rgba(255,255,255,.68);
+
+  backdrop-filter:
+    blur(22px);
+
+  border:
+    1px solid
+    rgba(255,255,255,.85);
+
+  box-shadow:
+    var(--shadow);
+
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease;
+}
+
+.clock:hover {
+
+  transform:
+    translateY(-7px);
+
+  box-shadow:
+    0 30px 70px
+    rgba(15,23,42,.14);
+}
+
+.clock::before {
+
+  content: "";
+
+  position: absolute;
+
+  width: 150px;
+  height: 150px;
+
+  border-radius: 50%;
+
+  right: -70px;
+  bottom: -70px;
+
+  background:
+    rgba(99,102,241,.12);
+
+  animation:
+    clockGlow 5s infinite alternate;
+}
+
+@keyframes clockGlow {
+
+  to {
+    transform: scale(1.4);
+    opacity: .5;
+  }
+}
+
+.clock-top {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+}
+
+.location {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  font-weight: 800;
+}
+
+.flag {
+
+  font-size: 27px;
+}
+
+.live {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  font-size: 11px;
+
+  color: #16a34a;
+
+  font-weight: 800;
+}
+
+.live-dot {
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background:
+    #22c55e;
+
+  box-shadow:
+    0 0 0 5px
+    rgba(34,197,94,.12);
+
+  animation:
+    pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+  50% {
+    opacity: .45;
+    transform: scale(.8);
+  }
+}
+
+.clock-time {
+
+  margin-top: 20px;
+
+  font-size:
+    clamp(34px,6vw,55px);
+
+  font-weight: 850;
+
+  letter-spacing: -2px;
+
+  font-variant-numeric:
+    tabular-nums;
+
+  position: relative;
+
+  z-index: 2;
+}
+
+.clock-zone {
+
+  margin-top: 4px;
+
+  color:
+    var(--muted);
+
+  font-size: 13px;
+}
+
+.clock-date {
+
+  margin-top: 15px;
+
+  color:
+    #475569;
+
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   LIVE WEATHER
+========================================================= */
+
+.weather-grid {
+
+  display: grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap: 20px;
+
+  margin-top: 22px;
+}
+
+.weather-card {
+
+  position: relative;
+
+  overflow: hidden;
+
+  min-height: 205px;
+
+  padding: 25px;
+
+  border-radius: 26px;
+
+  background:
+    rgba(255,255,255,.68);
+
+  backdrop-filter:
+    blur(22px);
+
+  border:
+    1px solid
+    rgba(255,255,255,.85);
+
+  box-shadow:
+    var(--shadow);
+
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease;
+}
+
+.weather-card:hover {
+
+  transform:
+    translateY(-7px);
+
+  box-shadow:
+    0 30px 70px
+    rgba(15,23,42,.14);
+}
+
+.weather-header {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  position: relative;
+
+  z-index: 3;
+}
+
+.weather-location {
+
+  font-weight: 800;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+}
+
+.weather-status {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  font-size: 10px;
+
+  color: #16a34a;
+
+  font-weight: 850;
+
+  letter-spacing: .5px;
+}
+
+.weather-status-dot {
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background:
+    #22c55e;
+
+  box-shadow:
+    0 0 0 4px
+    rgba(34,197,94,.10);
+
+  animation:
+    pulse 2s infinite;
+}
+
+.weather-main {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 18px;
+
+  margin-top: 18px;
+
+  position: relative;
+
+  z-index: 2;
+}
+
+.weather-icon {
+
+  font-size: 55px;
+
+  width: 78px;
+  height: 78px;
+
+  display: grid;
+
+  place-items: center;
+
+  animation:
+    weatherFloat 3s ease-in-out infinite;
+
+  filter:
+    drop-shadow(
+      0 8px 12px
+      rgba(15,23,42,.10)
+    );
+}
+
+.weather-temp {
+
+  font-size: 42px;
+
+  font-weight: 850;
+
+  letter-spacing: -2px;
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+.weather-description {
+
+  color:
+    var(--muted);
+
+  margin-top: 3px;
+
+  font-size: 13px;
+
+  text-transform:
+    capitalize;
+}
+
+.weather-details {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  margin-top: 18px;
+
+  color:
+    #64748b;
+
+  font-size: 11px;
+
+  position: relative;
+
+  z-index: 3;
+}
+
+.weather-detail {
+
+  padding:
+    7px 10px;
+
+  border-radius: 10px;
+
+  background:
+    rgba(255,255,255,.60);
+
+  border:
+    1px solid
+    rgba(255,255,255,.7);
+}
+
+.weather-updated {
+
+  margin-top: 12px;
+
+  font-size: 10px;
+
+  color:
+    #94a3b8;
+
+  position: relative;
+
+  z-index: 3;
+}
+
+
+/* Weather decorative background */
+
+.weather-card::before {
+
+  content: "";
+
+  position: absolute;
+
+  width: 180px;
+  height: 180px;
+
+  border-radius: 50%;
+
+  right: -75px;
+  bottom: -90px;
+
+  background:
+    rgba(99,102,241,.10);
+
+  animation:
+    weatherOrb 7s ease-in-out infinite alternate;
+
+  pointer-events: none;
+}
+
+.weather-card::after {
+
+  content: "";
+
+  position: absolute;
+
+  width: 100px;
+  height: 100px;
+
+  border-radius: 50%;
+
+  left: -55px;
+  top: -55px;
+
+  background:
+    rgba(6,182,212,.08);
+
+  pointer-events: none;
+}
+
+@keyframes weatherOrb {
+
+  to {
+    transform:
+      scale(1.3)
+      translate(-20px,-15px);
+  }
+}
+
+
+/* Floating weather icon */
+
+@keyframes weatherFloat {
+
+  0%,100% {
+    transform:
+      translateY(0)
+      rotate(-2deg);
+  }
+
+  50% {
+    transform:
+      translateY(-7px)
+      rotate(2deg);
+  }
+}
+
+
+/* Sun */
+
+.weather-sunny .weather-icon {
+
+  animation:
+    sunFloat 3s ease-in-out infinite,
+    sunGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes sunFloat {
+
+  50% {
+    transform:
+      translateY(-8px)
+      scale(1.05);
+  }
+}
+
+@keyframes sunGlow {
+
+  to {
+    filter:
+      drop-shadow(
+        0 0 18px
+        rgba(245,158,11,.55)
+      );
+  }
+}
+
+
+/* Rain */
+
+.weather-rain::after {
+
+  content:
+    "💧  💧  💧  💧  💧";
+
+  position: absolute;
+
+  left: 0;
+  right: 0;
+
+  top: -25px;
+
+  font-size: 15px;
+
+  opacity: .30;
+
+  animation:
+    rainFall 1.5s linear infinite;
+
+  pointer-events: none;
+}
+
+@keyframes rainFall {
+
+  from {
+    transform:
+      translateY(-30px);
+  }
+
+  to {
+    transform:
+      translateY(230px);
+  }
+}
+
+
+/* Clouds */
+
+.weather-cloudy .weather-cloud-decoration {
+
+  position: absolute;
+
+  font-size: 80px;
+
+  right: -15px;
+  top: 20px;
+
+  opacity: .08;
+
+  animation:
+    cloudMove 8s ease-in-out infinite alternate;
+
+  pointer-events: none;
+}
+
+@keyframes cloudMove {
+
+  to {
+    transform:
+      translateX(-45px);
+  }
+}
+
+
+/* Storm */
+
+.weather-storm {
+
+  animation:
+    stormGlow 4s infinite;
+}
+
+@keyframes stormGlow {
+
+  0%,90%,100% {
+    filter:
+      brightness(1);
+  }
+
+  93% {
+    filter:
+      brightness(1.25);
+  }
+}
+
+
+/* Snow */
+
+.weather-snow::after {
+
+  content:
+    "❄️  ❄️  ❄️";
+
+  position: absolute;
+
+  top: -20px;
+  left: 20%;
+
+  opacity: .35;
+
+  animation:
+    snowFall 4s linear infinite;
+
+  pointer-events: none;
+}
+
+@keyframes snowFall {
+
+  to {
+    transform:
+      translateY(220px)
+      rotate(90deg);
+  }
+}
+
+
+/* Weather loading */
+
+.weather-loading {
+
+  opacity: .65;
+}
+
+.weather-loading .weather-icon {
+
+  animation:
+    weatherLoading 1.2s infinite;
+}
+
+@keyframes weatherLoading {
+
+  50% {
+    transform:
+      scale(.85)
+      rotate(10deg);
+
+    opacity: .5;
+  }
+}
+
+
+/* =========================================================
+   SECTION CARD
+========================================================= */
+
+.card {
+
+  margin-top: 22px;
+
+  padding: 26px;
+
+  border-radius: 26px;
+
+  background:
+    rgba(255,255,255,.68);
+
+  backdrop-filter:
+    blur(20px);
+
+  border:
+    1px solid
+    rgba(255,255,255,.85);
+
+  box-shadow:
+    var(--shadow);
+}
+
+.card-title {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 20px;
+}
+
+.card-title-left {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+}
+
+.title-icon {
+
+  width: 42px;
+  height: 42px;
+
+  display: grid;
+
+  place-items: center;
+
+  border-radius: 13px;
+
+  background:
+    #eef2ff;
+
+  font-size: 20px;
+}
+
+.card h2 {
+
+  font-size: 20px;
+}
+
+
+/* =========================================================
+   CALENDAR
+========================================================= */
+
+.calendar-controls {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+}
+
+.calendar-controls button {
+
+  width: 37px;
+  height: 37px;
+
+  border: none;
+
+  border-radius: 11px;
+
+  background:
+    #eef2ff;
+
+  color:
+    #4f46e5;
+
+  font-size: 18px;
+
+  cursor: pointer;
+
+  transition: .2s;
+}
+
+.calendar-controls button:hover {
+
+  transform:
+    translateY(-2px);
+
+  background:
+    #e0e7ff;
+}
+
+.month-name {
+
+  font-weight: 800;
+
+  min-width: 130px;
+
+  text-align: center;
+}
+
+.weekdays,
+.days {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(7,1fr);
+
+  gap: 7px;
+}
+
+.weekdays div {
+
+  text-align: center;
+
+  padding: 8px 0;
+
+  color:
+    #94a3b8;
+
+  font-size: 12px;
+
+  font-weight: 750;
+}
+
+.day {
+
+  position: relative;
+
+  min-height: 55px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 13px;
+
+  cursor: pointer;
+
+  font-size: 13px;
+
+  transition:
+    transform .2s,
+    background .2s;
+}
+
+.day:hover {
+
+  transform:
+    scale(1.06);
+
+  background:
+    #eef2ff;
+}
+
+.day.other {
+
+  color:
+    #cbd5e1;
+}
+
+.day.today {
+
+  color: white;
+
+  font-weight: 850;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--primary),
+      var(--primary2)
+    );
+
+  box-shadow:
+    0 8px 20px
+    rgba(99,102,241,.28);
+}
+
+.holiday-dot {
+
+  position: absolute;
+
+  bottom: 5px;
+
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background:
+    var(--orange);
+}
+
+.day.holiday-day {
+
+  background:
+    rgba(245,158,11,.08);
+}
+
+.day.today.holiday-day {
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--primary),
+      var(--primary2)
+    );
+}
+
+.holiday-list {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  margin-top: 18px;
+}
+
+.holiday-tag {
+
+  padding:
+    7px 10px;
+
+  border-radius: 10px;
+
+  background:
+    #fff7df;
+
+  border:
+    1px solid
+    #f5df9b;
+
+  color:
+    #8a6410;
+
+  font-size: 11px;
+
+  cursor: pointer;
+
+  transition: .2s;
+}
+
+.holiday-tag:hover {
+
+  transform:
+    translateY(-2px);
+}
+
+
+/* =========================================================
+   TODO + SHOPPING
+========================================================= */
+
+.two-column {
+
+  display: grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap: 22px;
+
+  margin-top: 22px;
+}
+
+.input-row {
+
+  display: flex;
+
+  gap: 8px;
+
+  margin-top: 15px;
+}
+
+.input-row input,
+.input-row select {
+
+  flex: 1;
+
+  min-width: 0;
+
+  padding:
+    12px 13px;
+
+  border:
+    1px solid
+    #e2e8f0;
+
+  border-radius: 12px;
+
+  background:
+    rgba(255,255,255,.7);
+
+  outline: none;
+
+  transition: .2s;
+}
+
+.input-row input:focus,
+.input-row select:focus {
+
+  border-color:
+    #818cf8;
+
+  box-shadow:
+    0 0 0 4px
+    rgba(99,102,241,.08);
+}
+
+.add-btn {
+
+  border: none;
+
+  padding:
+    0 17px;
+
+  border-radius: 12px;
+
+  color: white;
+
+  font-weight: 750;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--primary),
+      var(--primary2)
+    );
+
+  cursor: pointer;
+
+  transition: .2s;
+}
+
+.add-btn:hover {
+
+  transform:
+    translateY(-2px);
+
+  box-shadow:
+    0 8px 20px
+    rgba(99,102,241,.25);
+}
+
+.list {
+
+  max-height: 330px;
+
+  overflow-y: auto;
+}
+
+.list::-webkit-scrollbar {
+
+  width: 5px;
+}
+
+.list::-webkit-scrollbar-thumb {
+
+  background:
+    #cbd5e1;
+
+  border-radius: 10px;
+}
+
+.list-item {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 10px;
+
+  padding:
+    13px 0;
+
+  border-bottom:
+    1px solid
+    rgba(15,23,42,.07);
+
+  animation:
+    itemIn .3s ease;
+}
+
+@keyframes itemIn {
+
+  from {
+    opacity: 0;
+    transform:
+      translateX(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform:
+      translateX(0);
+  }
+}
+
+.list-left {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  min-width: 0;
+}
+
+.check {
+
+  appearance: none;
+
+  width: 19px;
+  height: 19px;
+
+  flex-shrink: 0;
+
+  border:
+    2px solid
+    #cbd5e1;
+
+  border-radius: 6px;
+
+  cursor: pointer;
+
+  position: relative;
+}
+
+.check:checked {
+
+  border-color:
+    var(--primary);
+
+  background:
+    var(--primary);
+}
+
+.check:checked::after {
+
+  content:
+    "✓";
+
+  color: white;
+
+  position: absolute;
+
+  left: 3px;
+  top: -2px;
+
+  font-size: 13px;
+}
+
+.completed {
+
+  text-decoration:
+    line-through;
+
+  color:
+    #94a3b8;
+}
+
+.delete-btn {
+
+  border: none;
+
+  width: 30px;
+  height: 30px;
+
+  border-radius: 9px;
+
+  background:
+    #fff1f2;
+
+  color:
+    #e11d48;
+
+  cursor: pointer;
+
+  flex-shrink: 0;
+}
+
+
+/* =========================================================
+   REMINDERS
+========================================================= */
+
+.reminder-form {
+
+  display: grid;
+
+  grid-template-columns:
+    1.3fr 1fr 1fr auto;
+
+  gap: 8px;
+}
+
+.reminder-form input {
+
+  padding:
+    12px;
+
+  border:
+    1px solid
+    #e2e8f0;
+
+  border-radius: 12px;
+
+  outline: none;
+
+  min-width: 0;
+}
+
+.reminder {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 15px;
+
+  padding:
+    15px 0;
+
+  border-bottom:
+    1px solid
+    rgba(15,23,42,.07);
+
+  animation:
+    itemIn .3s ease;
+}
+
+.reminder-title {
+
+  font-weight: 700;
+}
+
+.reminder-time {
+
+  color:
+    var(--muted);
+
+  font-size: 12px;
+
+  margin-top: 3px;
+}
+
+.reminder-countdown {
+
+  font-size: 12px;
+
+  font-weight: 800;
+
+  color:
+    #6366f1;
+}
+
+
+/* =========================================================
+   BIRTHDAYS & ANNIVERSARIES
+========================================================= */
+
+.birthday-upcoming {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fill, minmax(180px, 1fr));
+
+  gap: 15px;
+
+  margin-top: 15px;
+}
+
+.birthday-card {
+
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 16px;
+
+  border-radius: 16px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(99,102,241,.08),
+      rgba(139,92,246,.06)
+    );
+
+  border:
+    1px solid
+    rgba(99,102,241,.25);
+
+  text-align: center;
+
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease;
+
+  animation:
+    itemIn .3s ease;
+}
+
+.birthday-card:hover {
+
+  transform:
+    translateY(-4px);
+
+  box-shadow:
+    0 12px 30px
+    rgba(99,102,241,.15);
+}
+
+.birthday-card.today {
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffc0cb,
+      #ffb3c1
+    );
+
+  border-color:
+    #ff9eb0;
+
+  box-shadow:
+    0 8px 20px
+    rgba(255,107,149,.25);
+}
+
+.birthday-card.today .birthday-name {
+
+  color: white;
+
+  font-weight: 900;
+}
+
+.birthday-card.today .birthday-emoji {
+
+  animation:
+    float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.birthday-emoji {
+
+  font-size: 32px;
+
+  margin-bottom: 8px;
+
+  display: block;
+}
+
+.birthday-name {
+
+  font-weight: 800;
+
+  font-size: 14px;
+
+  color:
+    #0f172a;
+
+  margin-bottom: 6px;
+}
+
+.birthday-date {
+
+  font-size: 12px;
+
+  color:
+    #64748b;
+
+  margin-bottom: 8px;
+}
+
+.birthday-countdown {
+
+  font-size: 13px;
+
+  font-weight: 750;
+
+  color:
+    #6366f1;
+
+  padding:
+    6px 8px;
+
+  background:
+    rgba(99,102,241,.12);
+
+  border-radius: 8px;
+}
+
+.birthday-card.today .birthday-countdown {
+
+  background:
+    rgba(255,255,255,.3);
+
+  color: white;
+}
+
+.birthday-list {
+
+  max-height: 400px;
+
+  overflow-y: auto;
+
+  margin-top: 15px;
+}
+
+.birthday-list::-webkit-scrollbar {
+
+  width: 5px;
+}
+
+.birthday-list::-webkit-scrollbar-thumb {
+
+  background:
+    #cbd5e1;
+
+  border-radius: 10px;
+}
+
+.birthday-item {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding:
+    12px 0;
+
+  border-bottom:
+    1px solid
+    rgba(15,23,42,.07);
+
+  animation:
+    itemIn .3s ease;
+}
+
+.birthday-item.today {
+
+  background:
+    rgba(255,107,149,.08);
+
+  padding:
+    12px 10px;
+
+  border-radius: 10px;
+
+  border-bottom: none;
+
+  margin-bottom: 8px;
+}
+
+.birthday-item-left {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  min-width: 0;
+}
+
+.birthday-item-emoji {
+
+  font-size: 24px;
+
+  flex-shrink: 0;
+}
+
+.birthday-item-info {
+
+  min-width: 0;
+}
+
+.birthday-item-name {
+
+  font-weight: 800;
+
+  font-size: 14px;
+
+  color:
+    #0f172a;
+}
+
+.birthday-item-date {
+
+  font-size: 11px;
+
+  color:
+    #94a3b8;
+
+  margin-top: 2px;
+}
+
+.birthday-item-countdown {
+
+  font-size: 12px;
+
+  font-weight: 750;
+
+  color:
+    #6366f1;
+
+  white-space: nowrap;
+
+  margin-left: 10px;
+}
+
+/* =========================================================
+   NOTICE
+========================================================= */
+
+.notice {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  margin-top: 22px;
+
+  padding: 22px;
+
+  border-radius: 22px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #fff7df,
+      #fffaf0
+    );
+
+  border:
+    1px solid
+    #f6e7b7;
+}
+
+.notice-icon {
+
+  width: 45px;
+  height: 45px;
+
+  display: grid;
+
+  place-items: center;
+
+  border-radius: 13px;
+
+  background:
+    #fff1c2;
+
+  font-size: 22px;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+
+  text-align: center;
+
+  padding:
+    30px;
+
+  color:
+    #94a3b8;
+
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:850px) {
+
+  main {
+    width: 90%;
+  }
+
+  .clocks,
+  .weather-grid,
+  .two-column {
+    grid-template-columns: 1fr;
+  }
+
+  .reminder-form {
+    grid-template-columns: 1fr;
+  }
+
+  .add-btn {
+    height: 45px;
+  }
+}
+
+@media(max-width:500px) {
+
+  header {
+    padding:
+      12px 5%;
+  }
+
+  .profile span {
+    display: none;
+  }
+
+  #installBtn {
+    font-size: 12px !important;
+    padding: 6px 10px !important;
+  }
+
+  .hero {
+    padding: 30px 24px;
+  }
+
+  .clock {
+    padding: 22px;
+  }
+
+  .clock-time {
+    font-size: 36px;
+  }
+
+  .weather-card {
+    padding: 21px;
+  }
+
+  .weather-temp {
+    font-size: 36px;
+  }
+
+  .weather-icon {
+    font-size: 48px;
+    width: 65px;
+    height: 65px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .day {
+    min-height: 43px;
+    font-size: 11px;
+  }
+
+  .month-name {
+    min-width: 105px;
+    font-size: 14px;
+  }
+
+  .birthday-upcoming {
+    grid-template-columns:
+      repeat(auto-fill, minmax(140px, 1fr));
+  }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- BACKGROUND -->
+
+<div class="bg-orb orb1"></div>
+<div class="bg-orb orb2"></div>
+<div class="bg-orb orb3"></div>
+
+
+<!-- =========================================================
+     SPLASH
+========================================================= -->
+
+<div id="splash">
+
+  <div class="splash-title">
+    WELCOME TO<br>
+    AAYAN'S PROJECT 🚀
+  </div>
+
+  <div class="splash-sub">
+    Preparing your family dashboard...
+  </div>
+
+  <div class="loader"></div>
+
+</div>
+
+
+<!-- =========================================================
+     APP
+========================================================= -->
+
+<div id="app">
+
+
+<header>
+
+  <div class="logo">
+
+    <div class="logo-box">
+      🏠
+    </div>
+
+    Our Home
+
+  </div>
+
+  <div style="display:flex;align-items:center;gap:10px">
+
+    <button
+      id="installBtn"
+      style="display:none;padding:8px 16px;border:none;border-radius:10px;background:linear-gradient(135deg, #6366f1, #8b5cf6);color:white;font-weight:700;cursor:pointer;font-size:13px;transition:.2s"
+      onclick="installApp()">
+      📲 Install App
+    </button>
+
+    <div class="profile">
+
+      <div class="avatar">
+        😊
+      </div>
+
+      <span>
+        Family Member
+      </span>
+
+    </div>
+
+  </div>
+
+</header>
+
+
+<main>
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <h1>
+      Welcome Home 👋
+    </h1>
+
+    <p>
+      One beautiful place for your family's
+      time, tasks, reminders, shopping and holidays.
+    </p>
+
+    <div
+      class="date-pill"
+      id="currentDate">
+      Loading...
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     CLOCKS
+========================================================= -->
+
+<section class="clocks">
+
+
+  <!-- INDIA -->
+
+  <div class="clock">
+
+    <div class="clock-top">
+
+      <div class="location">
+
+        <span class="flag">
+          🇮🇳
+        </span>
+
+        India
+
+      </div>
+
+      <div class="live">
+
+        <span class="live-dot"></span>
+
+        LIVE
+
+      </div>
+
+    </div>
+
+
+    <div
+      class="clock-time"
+      id="indiaClock">
+      --:--:--
+    </div>
+
+    <div class="clock-zone">
+      Indian Standard Time · IST
+    </div>
+
+    <div
+      class="clock-date"
+      id="indiaDate">
+      Loading...
+    </div>
+
+  </div>
+
+
+
+  <!-- SAUDI -->
+
+  <div class="clock">
+
+    <div class="clock-top">
+
+      <div class="location">
+
+        <span class="flag">
+          🇸🇦
+        </span>
+
+        Jubail, Saudi Arabia
+
+      </div>
+
+      <div class="live">
+
+        <span class="live-dot"></span>
+
+        LIVE
+
+      </div>
+
+    </div>
+
+
+    <div
+      class="clock-time"
+      id="saudiClock">
+      --:--:--
+    </div>
+
+    <div class="clock-zone">
+      Arabia Standard Time · AST
+    </div>
+
+    <div
+      class="clock-date"
+      id="saudiDate">
+      Loading...
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     LIVE WEATHER
+========================================================= -->
+
+<section class="weather-grid">
+
+
+  <!-- INDIA WEATHER -->
+
+  <div
+    class="weather-card weather-loading"
+    id="indiaWeather">
+
+    <div class="weather-header">
+
+      <div class="weather-location">
+        🇮🇳 India
+      </div>
+
+      <div class="weather-status">
+        <span class="weather-status-dot"></span>
+        LIVE WEATHER
+      </div>
+
+    </div>
+
+
+    <div class="weather-main">
+
+      <div
+        class="weather-icon"
+        id="indiaWeatherIcon">
+        🌤️
+      </div>
+
+      <div>
+
+        <div
+          class="weather-temp"
+          id="indiaTemp">
+          --°C
+        </div>
+
+        <div
+          class="weather-description"
+          id="indiaDescription">
+          Loading weather...
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div
+      class="weather-details"
+      id="indiaWeatherDetails">
+
+      <div class="weather-detail">
+        💧 Humidity --
+      </div>
+
+      <div class="weather-detail">
+        💨 Wind --
+      </div>
+
+    </div>
+
+
+    <div
+      class="weather-updated"
+      id="indiaWeatherUpdated">
+      Getting latest weather...
+    </div>
+
+  </div>
+
+
+
+  <!-- SAUDI WEATHER -->
+
+  <div
+    class="weather-card weather-loading"
+    id="saudiWeather">
+
+    <div class="weather-header">
+
+      <div class="weather-location">
+        🇸🇦 Jubail, Saudi Arabia
+      </div>
+
+      <div class="weather-status">
+        <span class="weather-status-dot"></span>
+        LIVE WEATHER
+      </div>
+
+    </div>
+
+
+    <div class="weather-main">
+
+      <div
+        class="weather-icon"
+        id="saudiWeatherIcon">
+        ☀️
+      </div>
+
+      <div>
+
+        <div
+          class="weather-temp"
+          id="saudiTemp">
+          --°C
+        </div>
+
+        <div
+          class="weather-description"
+          id="saudiDescription">
+          Loading weather...
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div
+      class="weather-details"
+      id="saudiWeatherDetails">
+
+      <div class="weather-detail">
+        💧 Humidity --
+      </div>
+
+      <div class="weather-detail">
+        💨 Wind --
+      </div>
+
+    </div>
+
+
+    <div
+      class="weather-updated"
+      id="saudiWeatherUpdated">
+      Getting latest weather...
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     CALENDAR
+========================================================= -->
+
+<section class="card">
+
+  <div class="card-title">
+
+    <div class="card-title-left">
+
+      <div class="title-icon">
+        📅
+      </div>
+
+      <h2>
+        Family Calendar
+      </h2>
+
+    </div>
+
+
+    <div class="calendar-controls">
+
+      <button onclick="changeMonth(-1)">
+        ‹
+      </button>
+
+      <div
+        class="month-name"
+        id="monthName">
+      </div>
+
+      <button onclick="changeMonth(1)">
+        ›
+      </button>
+
+      <button onclick="goToday()">
+        ●
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <div class="weekdays">
+
+    <div>Sun</div>
+    <div>Mon</div>
+    <div>Tue</div>
+    <div>Wed</div>
+    <div>Thu</div>
+    <div>Fri</div>
+    <div>Sat</div>
+
+  </div>
+
+
+  <div
+    class="days"
+    id="calendarDays">
+  </div>
+
+
+  <div
+    class="holiday-list"
+    id="holidayList">
+  </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     TODO + SHOPPING
+========================================================= -->
+
+<section class="two-column">
+
+
+  <!-- TODO -->
+
+  <div class="card"
+       style="margin-top:0">
+
+    <div class="card-title">
+
+      <div class="card-title-left">
+
+        <div class="title-icon">
+          ✅
+        </div>
+
+        <h2>
+          To-Do List
+        </h2>
+
+      </div>
+
+    </div>
+
+
+    <div
+      class="list"
+      id="todoList">
+    </div>
+
+
+    <div class="input-row">
+
+      <input
+        id="todoInput"
+        placeholder="Add a task...">
+
+      <button
+        class="add-btn"
+        onclick="addTodo()">
+        Add
+      </button>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- SHOPPING -->
+
+  <div class="card"
+       style="margin-top:0">
+
+    <div class="card-title">
+
+      <div class="card-title-left">
+
+        <div class="title-icon">
+          🛒
+        </div>
+
+        <h2>
+          Shopping List
+        </h2>
+
+      </div>
+
+    </div>
+
+
+    <div
+      class="list"
+      id="shoppingList">
+    </div>
+
+
+    <div class="input-row">
+
+      <input
+        id="shoppingInput"
+        placeholder="Add item...">
+
+      <button
+        class="add-btn"
+        onclick="addShopping()">
+        Add
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     REMINDERS
+========================================================= -->
+
+<section class="card">
+
+  <div class="card-title">
+
+    <div class="card-title-left">
+
+      <div class="title-icon">
+        🔔
+      </div>
+
+      <h2>
+        Reminders
+      </h2>
+
+    </div>
+
+  </div>
+
+
+  <div class="reminder-form">
+
+    <input
+      id="reminderTitle"
+      placeholder="Reminder name">
+
+    <input
+      id="reminderDate"
+      type="date">
+
+    <input
+      id="reminderTime"
+      type="time">
+
+    <button
+      class="add-btn"
+      onclick="addReminder()">
+      Add
+    </button>
+
+  </div>
+
+
+  <div id="reminderList"></div>
+
+</section>
+
+
+
+<!-- =========================================================
+     BIRTHDAYS & ANNIVERSARIES
+========================================================= -->
+
+<section class="card">
+
+  <div class="card-title">
+
+    <div class="card-title-left">
+
+      <div class="title-icon">
+        🎂
+      </div>
+
+      <h2>
+        Birthdays & Anniversaries
+      </h2>
+
+    </div>
+
+  </div>
+
+  <div
+    class="birthday-upcoming"
+    id="birthdayUpcoming">
+  </div>
+
+  <div
+    class="birthday-list"
+    id="birthdayList">
+  </div>
+
+</section>
+
+
+<!-- =========================================================
+     NOTICE
+========================================================= -->
+
+<section class="notice">
+
+  <div class="notice-icon">
+    📢
+  </div>
+
+  <div>
+
+    <h3>
+      Home Notice
+    </h3>
+
+    <p
+      style="margin-top:5px;color:#77715c">
+      Keep your family connected,
+      organized and up to date. ❤️
+    </p>
+
+  </div>
+
+</section>
+
+
+</main>
+
+
+<footer>
+
+  Made with ❤️ by Aayan · Our Home
+
+</footer>
+
+
+</div>
+
+
+
+<script>
+
+/* =========================================================
+   PWA - SERVICE WORKER REGISTRATION
+========================================================= */
+
+if ("serviceWorker" in navigator) {
+
+  navigator.serviceWorker
+    .register("/service-worker.js")
+    .then((registration) => {
+      console.log(
+        "✅ Service Worker registered:",
+        registration
+      );
+    })
+    .catch((error) => {
+      console.log(
+        "❌ Service Worker registration failed:",
+        error
+      );
+    });
+
+}
+
+
+/* =========================================================
+   PWA - INSTALL PROMPT
+========================================================= */
+
+let deferredPrompt;
+
+window.addEventListener(
+  "beforeinstallprompt",
+  (e) => {
+
+    /* Prevent the mini-infobar from appearing */
+    e.preventDefault();
+
+    /* Stash the event for later use */
+    deferredPrompt = e;
+
+    /* Show install button */
+    document.getElementById("installBtn").style.display =
+      "block";
+
+  }
+);
+
+
+function installApp() {
+
+  if (deferredPrompt) {
+
+    deferredPrompt.prompt();
+
+    deferredPrompt.userChoice.then(
+      (choiceResult) => {
+
+        if (
+          choiceResult.outcome === "accepted"
+        ) {
+
+          console.log("✅ User installed the app");
+
+          document.getElementById("installBtn").style.display =
+            "none";
+
+        } else {
+
+          console.log("❌ User dismissed the install prompt");
+
+        }
+
+        deferredPrompt = null;
+
+      }
+    );
+
+  }
+
+}
+
+
+window.addEventListener(
+  "appinstalled",
+  () => {
+
+    console.log("✅ App successfully installed");
+
+    document.getElementById("installBtn").style.display =
+      "none";
+
+  }
+);
+
+
+/* =========================================================
+   HOLIDAY DATABASE
+========================================================= */
+
+const holidays = [
+
+  {
+    date: "2026-01-26",
+    country: "🇮🇳",
+    name: "Republic Day"
+  },
+
+  {
+    date: "2026-02-15",
+    country: "🇮🇳",
+    name: "Maha Shivaratri"
+  },
+
+  {
+    date: "2026-03-04",
+    country: "🇮🇳",
+    name: "Holi"
+  },
+
+  {
+    date: "2026-03-20",
+    country: "🇮🇳",
+    name: "Eid al-Fitr"
+  },
+
+  {
+    date: "2026-04-03",
+    country: "🇮🇳",
+    name: "Good Friday"
+  },
+
+  {
+    date: "2026-05-01",
+    country: "🇮🇳",
+    name: "May Day"
+  },
+
+  {
+    date: "2026-08-15",
+    country: "🇮🇳",
+    name: "Independence Day"
+  },
+
+  {
+    date: "2026-08-28",
+    country: "🇮🇳",
+    name: "Janmashtami"
+  },
+
+  {
+    date: "2026-10-02",
+    country: "🇮🇳",
+    name: "Gandhi Jayanti"
+  },
+
+  {
+    date: "2026-10-20",
+    country: "🇮🇳",
+    name: "Dussehra"
+  },
+
+  {
+    date: "2026-11-08",
+    country: "🇮🇳",
+    name: "Diwali"
+  },
+
+  {
+    date: "2026-11-24",
+    country: "🇮🇳",
+    name: "Guru Nanak Jayanti"
+  },
+
+  {
+    date: "2026-02-22",
+    country: "🇸🇦",
+    name: "Founding Day"
+  },
+
+  {
+    date: "2026-03-20",
+    country: "🇸🇦",
+    name: "Eid al-Fitr"
+  },
+
+  {
+    date: "2026-05-27",
+    country: "🇸🇦",
+    name: "Eid al-Adha"
+  },
+
+  {
+    date: "2026-09-23",
+    country: "🇸🇦",
+    name: "Saudi National Day"
+  }
+
+];
+
+
+/* =========================================================
+   SPLASH
+========================================================= */
+
+window.addEventListener(
+  "load",
+  () => {
+
+    setTimeout(
+      () => {
+
+        const splash =
+          document.getElementById("splash");
+
+        splash.style.opacity = "0";
+
+        setTimeout(
+          () => {
+
+            splash.style.visibility =
+              "hidden";
+
+            document.getElementById(
+              "app"
+            ).style.opacity = "1";
+
+          },
+          900
+        );
+
+      },
+      2800
+    );
+
+  }
+);
+
+
+/* =========================================================
+   DATE HELPERS
+========================================================= */
+
+function formatDate(
+  timeZone
+) {
+
+  return new Intl.DateTimeFormat(
+    "en-IN",
+    {
+      timeZone,
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    }
+  ).format(new Date());
+
+}
+
+
+/* =========================================================
+   LIVE CLOCKS
+========================================================= */
+
+function updateClocks() {
+
+  const now = new Date();
+
+
+  const india =
+    new Intl.DateTimeFormat(
+      "en-IN",
+      {
+        timeZone: "Asia/Kolkata",
+
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+
+        hour12: true
+      }
+    ).format(now);
+
+
+  const saudi =
+    new Intl.DateTimeFormat(
+      "en-SA",
+      {
+        timeZone: "Asia/Riyadh",
+
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+
+        hour12: true
+      }
+    ).format(now);
+
+
+  document.getElementById(
+    "indiaClock"
+  ).textContent = india;
+
+
+  document.getElementById(
+    "saudiClock"
+  ).textContent = saudi;
+
+
+  document.getElementById(
+    "indiaDate"
+  ).textContent =
+    formatDate("Asia/Kolkata");
+
+
+  document.getElementById(
+    "saudiDate"
+  ).textContent =
+    formatDate("Asia/Riyadh");
+
+
+  document.getElementById(
+    "currentDate"
+  ).textContent =
+    formatDate("Asia/Kolkata");
+
+}
+
+
+updateClocks();
+
+setInterval(
+  updateClocks,
+  1000
+);
+
+
+/* =========================================================
+   LIVE WEATHER
+   Uses Open-Meteo — no API key required.
+========================================================= */
+
+const weatherLocations = {
+
+  india: {
+    latitude: 16.3067,
+    longitude: 80.4365,
+    name: "India"
+  },
+
+  saudi: {
+    latitude: 27.0046,
+    longitude: 49.6603,
+    name: "Jubail, Saudi Arabia"
+  }
+
+};
+
+
+/* Weather code descriptions */
+
+function getWeatherInfo(code) {
+
+  const weatherMap = {
+
+    0: {
+      icon: "☀️",
+      text: "Clear sky",
+      className: "weather-sunny"
+    },
+
+    1: {
+      icon: "🌤️",
+      text: "Mainly clear",
+      className: "weather-sunny"
+    },
+
+    2: {
+      icon: "⛅",
+      text: "Partly cloudy",
+      className: "weather-cloudy"
+    },
+
+    3: {
+      icon: "☁️",
+      text: "Overcast",
+      className: "weather-cloudy"
+    },
+
+    45: {
+      icon: "🌫️",
+      text: "Fog",
+      className: "weather-cloudy"
+    },
+
+    48: {
+      icon: "🌫️",
+      text: "Rime fog",
+      className: "weather-cloudy"
+    },
+
+    51: {
+      icon: "🌦️",
+      text: "Light drizzle",
+      className: "weather-rain"
+    },
+
+    53: {
+      icon: "🌦️",
+      text: "Drizzle",
+      className: "weather-rain"
+    },
+
+    55: {
+      icon: "🌧️",
+      text: "Heavy drizzle",
+      className: "weather-rain"
+    },
+
+    56: {
+      icon: "🌧️",
+      text: "Freezing drizzle",
+      className: "weather-rain"
+    },
+
+    57: {
+      icon: "🌧️",
+      text: "Heavy freezing drizzle",
+      className: "weather-rain"
+    },
+
+    61: {
+      icon: "🌦️",
+      text: "Light rain",
+      className: "weather-rain"
+    },
+
+    63: {
+      icon: "🌧️",
+      text: "Rain",
+      className: "weather-rain"
+    },
+
+    65: {
+      icon: "🌧️",
+      text: "Heavy rain",
+      className: "weather-rain"
+    },
+
+    66: {
+      icon: "🌧️",
+      text: "Freezing rain",
+      className: "weather-rain"
+    },
+
+    67: {
+      icon: "🌧️",
+      text: "Heavy freezing rain",
+      className: "weather-rain"
+    },
+
+    71: {
+      icon: "🌨️",
+      text: "Light snow",
+      className: "weather-snow"
+    },
+
+    73: {
+      icon: "❄️",
+      text: "Snow",
+      className: "weather-snow"
+    },
+
+    75: {
+      icon: "❄️",
+      text: "Heavy snow",
+      className: "weather-snow"
+    },
+
+    77: {
+      icon: "🌨️",
+      text: "Snow grains",
+      className: "weather-snow"
+    },
+
+    80: {
+      icon: "🌦️",
+      text: "Rain showers",
+      className: "weather-rain"
+    },
+
+    81: {
+      icon: "🌧️",
+      text: "Rain showers",
+      className: "weather-rain"
+    },
+
+    82: {
+      icon: "⛈️",
+      text: "Heavy rain showers",
+      className: "weather-storm"
+    },
+
+    85: {
+      icon: "🌨️",
+      text: "Snow showers",
+      className: "weather-snow"
+    },
+
+    86: {
+      icon: "🌨️",
+      text: "Heavy snow showers",
+      className: "weather-snow"
+    },
+
+    95: {
+      icon: "⛈️",
+      text: "Thunderstorm",
+      className: "weather-storm"
+    },
+
+    96: {
+      icon: "⛈️",
+      text: "Thunderstorm with hail",
+      className: "weather-storm"
+    },
+
+    99: {
+      icon: "⛈️",
+      text: "Severe thunderstorm",
+      className: "weather-storm"
+    }
+
+  };
+
+  return (
+    weatherMap[code] || {
+      icon: "🌤️",
+      text: "Unknown weather",
+      className: "weather-cloudy"
+    }
+  );
+
+}
+
+
+/* Get local weather */
+
+async function loadWeather(
+  locationKey
+) {
+
+  const location =
+    weatherLocations[
+      locationKey
+    ];
+
+
+  const card =
+    document.getElementById(
+      locationKey === "india"
+        ? "indiaWeather"
+        : "saudiWeather"
+    );
+
+
+  const icon =
+    document.getElementById(
+      locationKey === "india"
+        ? "indiaWeatherIcon"
+        : "saudiWeatherIcon"
+    );
+
+
+  const temp =
+    document.getElementById(
+      locationKey === "india"
+        ? "indiaTemp"
+        : "saudiTemp"
+    );
+
+
+  const description =
+    document.getElementById(
+      locationKey === "india"
+        ? "indiaDescription"
+        : "saudiDescription"
+    );
+
+
+  const details =
+    document.getElementById(
+      locationKey === "india"
+        ? "indiaWeatherDetails"
+        : "saudiWeatherDetails"
+    );
+
+
+  const updated =
+    document.getElementById(
+      locationKey === "india"
+        ? "indiaWeatherUpdated"
+        : "saudiWeatherUpdated"
+    );
+
+
+  try {
+
+    const url =
+      "https://api.open-meteo.com/v1/forecast" +
+      `?latitude=${location.latitude}` +
+      `&longitude=${location.longitude}` +
+      "&current=temperature_2m,relative_humidity_2m," +
+      "apparent_temperature,weather_code," +
+      "wind_speed_10m" +
+      "&timezone=auto";
+
+
+    const response =
+      await fetch(url);
+
+
+    if (!response.ok) {
+
+      throw new Error(
+        "Weather request failed"
+      );
+
+    }
+
+
+    const data =
+      await response.json();
+
+
+    const current =
+      data.current;
+
+
+    const info =
+      getWeatherInfo(
+        current.weather_code
+      );
+
+
+    /* Reset weather classes */
+
+    card.classList.remove(
+      "weather-loading",
+      "weather-sunny",
+      "weather-rain",
+      "weather-cloudy",
+      "weather-storm",
+      "weather-snow"
+    );
+
+
+    card.classList.add(
+      info.className
+    );
+
+
+    icon.textContent =
+      info.icon;
+
+
+    temp.textContent =
+      `${Math.round(
+        current.temperature_2m
+      )}°C`;
+
+
+    description.textContent =
+      info.text;
+
+
+    details.innerHTML = `
+
+      <div class="weather-detail">
+        💧 ${current.relative_humidity_2m}%
+      </div>
+
+      <div class="weather-detail">
+        🌡️ Feels ${Math.round(
+          current.apparent_temperature
+        )}°C
+      </div>
+
+      <div class="weather-detail">
+        💨 ${Math.round(
+          current.wind_speed_10m
+        )} km/h
+      </div>
+
+    `;
+
+
+    updated.textContent =
+      "Updated just now · Live weather";
+
+
+  } catch(error) {
+
+    console.error(
+      "Weather error:",
+      error
+    );
+
+
+    card.classList.remove(
+      "weather-loading"
+    );
+
+
+    icon.textContent =
+      "🌐";
+
+
+    temp.textContent =
+      "--°C";
+
+
+    description.textContent =
+      "Weather unavailable";
+
+
+    details.innerHTML = `
+
+      <div class="weather-detail">
+        Check your internet connection
+      </div>
+
+    `;
+
+
+    updated.textContent =
+      "Unable to load live weather";
+
+  }
+
+}
+
+
+/* Load both cities */
+
+loadWeather("india");
+
+loadWeather("saudi");
+
+
+/*
+   Refresh weather every 10 minutes.
+*/
+
+setInterval(
+  () => {
+
+    loadWeather("india");
+    loadWeather("saudi");
+
+  },
+  10 * 60 * 1000
+);
+
+
+/* =========================================================
+   CALENDAR
+========================================================= */
+
+let calendarDate =
+  new Date();
+
+
+function getHoliday(
+  dateString
+) {
+
+  return holidays.filter(
+    h => h.date === dateString
+  );
+
+}
+
+
+function renderCalendar() {
+
+  const year =
+    calendarDate.getFullYear();
+
+  const month =
+    calendarDate.getMonth();
+
+
+  document.getElementById(
+    "monthName"
+  ).textContent =
+    new Intl.DateTimeFormat(
+      "en-US",
+      {
+        month: "long",
+        year: "numeric"
+      }
+    ).format(calendarDate);
+
+
+  const firstDay =
+    new Date(
+      year,
+      month,
+      1
+    ).getDay();
+
+
+  const daysInMonth =
+    new Date(
+      year,
+      month + 1,
+      0
+    ).getDate();
+
+
+  const container =
+    document.getElementById(
+      "calendarDays"
+    );
+
+  container.innerHTML = "";
+
+
+  const previousDays =
+    new Date(
+      year,
+      month,
+      0
+    ).getDate();
+
+
+  for (
+    let i = firstDay - 1;
+    i >= 0;
+    i--
+  ) {
+
+    const div =
+      document.createElement(
+        "div"
+      );
+
+    div.className =
+      "day other";
+
+    div.textContent =
+      previousDays - i;
+
+    container.appendChild(div);
+
+  }
+
+
+  const today =
+    new Date();
+
+
+  for (
+    let d = 1;
+    d <= daysInMonth;
+    d++
+  ) {
+
+    const div =
+      document.createElement(
+        "div"
+      );
+
+    div.className =
+      "day";
+
+    div.textContent =
+      d;
+
+
+    const monthString =
+      String(month + 1)
+      .padStart(2, "0");
+
+
+    const dayString =
+      String(d)
+      .padStart(2, "0");
+
+
+    const dateString =
+      `${year}-${monthString}-${dayString}`;
+
+
+    const holiday =
+      getHoliday(dateString);
+
+
+    if (
+      d === today.getDate() &&
+      month === today.getMonth() &&
+      year === today.getFullYear()
+    ) {
+
+      div.classList.add(
+        "today"
+      );
+
+    }
+
+
+    if (holiday.length) {
+
+      div.classList.add(
+        "holiday-day"
+      );
+
+
+      const dot =
+        document.createElement(
+          "span"
+        );
+
+      dot.className =
+        "holiday-dot";
+
+      div.appendChild(dot);
+
+
+      div.title =
+        holiday
+        .map(
+          h =>
+            `${h.country} ${h.name}`
+        )
+        .join("\n");
+
+    }
+
+
+    div.addEventListener(
+      "click",
+      () => {
+
+        if (!holiday.length) {
+
+          alert(
+            dateString
+          );
+
+          return;
+
+        }
+
+        alert(
+          holiday
+          .map(
+            h =>
+              `${h.country} ${h.name}`
+          )
+          .join("\n")
+        );
+
+      }
+    );
+
+
+    container.appendChild(div);
+
+  }
+
+
+  const total =
+    firstDay +
+    daysInMonth;
+
+
+  const remaining =
+    42 - total;
+
+
+  for (
+    let d = 1;
+    d <= remaining;
+    d++
+  ) {
+
+    const div =
+      document.createElement(
+        "div"
+      );
+
+    div.className =
+      "day other";
+
+    div.textContent =
+      d;
+
+    container.appendChild(div);
+
+  }
+
+
+  renderHolidayTags();
+
+}
+
+
+function renderHolidayTags() {
+
+  const year =
+    calendarDate.getFullYear();
+
+  const month =
+    calendarDate.getMonth();
+
+
+  const tags =
+    holidays.filter(
+      h => {
+
+        const date =
+          new Date(
+            h.date + "T00:00:00"
+          );
+
+        return (
+          date.getFullYear() === year &&
+          date.getMonth() === month
+        );
+
+      }
+    );
+
+
+  const container =
+    document.getElementById(
+      "holidayList"
+    );
+
+
+  container.innerHTML = "";
+
+
+  if (!tags.length) {
+
+    container.innerHTML =
+      `<span class="holiday-tag">
+        No listed holidays this month
+       </span>`;
+
+    return;
+
+  }
+
+
+  tags.forEach(
+    holiday => {
+
+      const tag =
+        document.createElement(
+          "span"
+        );
+
+      tag.className =
+        "holiday-tag";
+
+      tag.textContent =
+        `${holiday.country} ${holiday.name}`;
+
+      container.appendChild(tag);
+
+    }
+  );
+
+}
+
+
+function changeMonth(
+  amount
+) {
+
+  calendarDate.setMonth(
+    calendarDate.getMonth() +
+    amount
+  );
+
+  renderCalendar();
+
+}
+
+
+function goToday() {
+
+  calendarDate =
+    new Date();
+
+  renderCalendar();
+
+}
+
+
+renderCalendar();
+
+
+/* =========================================================
+   TODO STORAGE
+========================================================= */
+
+let todos =
+  JSON.parse(
+    localStorage.getItem(
+      "aayan_todos"
+    ) || "[]"
+  );
+
+
+function saveTodos() {
+
+  localStorage.setItem(
+    "aayan_todos",
+    JSON.stringify(todos)
+  );
+
+}
+
+
+function addTodo() {
+
+  const input =
+    document.getElementById(
+      "todoInput"
+    );
+
+  const value =
+    input.value.trim();
+
+
+  if (!value)
+    return;
+
+
+  todos.push({
+
+    id: Date.now(),
+
+    text: value,
+
+    completed: false
+
+  });
+
+
+  input.value = "";
+
+  saveTodos();
+
+  renderTodos();
+
+}
+
+
+function toggleTodo(
+  id
+) {
+
+  todos =
+    todos.map(
+      todo => {
+
+        if (todo.id === id) {
+
+          todo.completed =
+            !todo.completed;
+
+        }
+
+        return todo;
+
+      }
+    );
+
+
+  saveTodos();
+
+  renderTodos();
+
+}
+
+
+function deleteTodo(
+  id
+) {
+
+  todos =
+    todos.filter(
+      todo =>
+        todo.id !== id
+    );
+
+
+  saveTodos();
+
+  renderTodos();
+
+}
+
+
+function renderTodos() {
+
+  const list =
+    document.getElementById(
+      "todoList"
+    );
+
+  list.innerHTML = "";
+
+
+  if (!todos.length) {
+
+    list.innerHTML =
+      `<div
+        style="padding:15px 0;color:#94a3b8">
+        No tasks yet ✨
+       </div>`;
+
+    return;
+
+  }
+
+
+  todos.forEach(
+    todo => {
+
+      const item =
+        document.createElement(
+          "div"
+        );
+
+      item.className =
+        "list-item";
+
+
+      item.innerHTML = `
+
+        <div class="list-left">
+
+          <input
+            class="check"
+            type="checkbox"
+            ${todo.completed ? "checked" : ""}
+            onchange="toggleTodo(${todo.id})">
+
+          <span class="${
+            todo.completed
+              ? "completed"
+              : ""
+          }">
+
+            ${escapeHTML(todo.text)}
+
+          </span>
+
+        </div>
+
+        <button
+          class="delete-btn"
+          onclick="deleteTodo(${todo.id})">
+
+          ×
+
+        </button>
+
+      `;
+
+
+      list.appendChild(item);
+
+    }
+  );
+
+}
+
+
+renderTodos();
+
+
+/* =========================================================
+   SHOPPING LIST
+========================================================= */
+
+let shopping =
+  JSON.parse(
+    localStorage.getItem(
+      "aayan_shopping"
+    ) || "[]"
+  );
+
+
+function saveShopping() {
+
+  localStorage.setItem(
+    "aayan_shopping",
+    JSON.stringify(
+      shopping
+    )
+  );
+
+}
+
+
+function addShopping() {
+
+  const input =
+    document.getElementById(
+      "shoppingInput"
+    );
+
+  const value =
+    input.value.trim();
+
+
+  if (!value)
+    return;
+
+
+  shopping.push({
+
+    id: Date.now(),
+
+    text: value,
+
+    completed: false
+
+  });
+
+
+  input.value = "";
+
+  saveShopping();
+
+  renderShopping();
+
+}
+
+
+function toggleShopping(
+  id
+) {
+
+  shopping =
+    shopping.map(
+      item => {
+
+        if (item.id === id) {
+
+          item.completed =
+            !item.completed;
+
+        }
+
+        return item;
+
+      }
+    );
+
+
+  saveShopping();
+
+  renderShopping();
+
+}
+
+
+function deleteShopping(
+  id
+) {
+
+  shopping =
+    shopping.filter(
+      item =>
+        item.id !== id
+    );
+
+
+  saveShopping();
+
+  renderShopping();
+
+}
+
+
+function renderShopping() {
+
+  const list =
+    document.getElementById(
+      "shoppingList"
+    );
+
+  list.innerHTML = "";
+
+
+  if (!shopping.length) {
+
+    list.innerHTML =
+      `<div
+        style="padding:15px 0;color:#94a3b8">
+        Shopping list is empty 🛒
+       </div>`;
+
+    return;
+
+  }
+
+
+  shopping.forEach(
+    item => {
+
+      const div =
+        document.createElement(
+          "div"
+        );
+
+      div.className =
+        "list-item";
+
+
+      div.innerHTML = `
+
+        <div class="list-left">
+
+          <input
+            class="check"
+            type="checkbox"
+            ${item.completed ? "checked" : ""}
+            onchange="toggleShopping(${item.id})">
+
+          <span class="${
+            item.completed
+              ? "completed"
+              : ""
+          }">
+
+            ${escapeHTML(item.text)}
+
+          </span>
+
+        </div>
+
+        <button
+          class="delete-btn"
+          onclick="deleteShopping(${item.id})">
+
+          ×
+
+        </button>
+
+      `;
+
+
+      list.appendChild(div);
+
+    }
+  );
+
+}
+
+
+renderShopping();
+
+
+/* =========================================================
+   REMINDERS
+========================================================= */
+
+let reminders =
+  JSON.parse(
+    localStorage.getItem(
+      "aayan_reminders"
+    ) || "[]"
+  );
+
+
+function saveReminders() {
+
+  localStorage.setItem(
+    "aayan_reminders",
+    JSON.stringify(
+      reminders
+    )
+  );
+
+}
+
+
+function addReminder() {
+
+  const title =
+    document.getElementById(
+      "reminderTitle"
+    ).value.trim();
+
+
+  const date =
+    document.getElementById(
+      "reminderDate"
+    ).value;
+
+
+  const time =
+    document.getElementById(
+      "reminderTime"
+    ).value;
+
+
+  if (
+    !title ||
+    !date ||
+    !time
+  ) {
+
+    alert(
+      "Please enter the reminder, date and time."
+    );
+
+    return;
+
+  }
+
+
+  reminders.push({
+
+    id: Date.now(),
+
+    title,
+
+    date,
+
+    time
+
+  });
+
+
+  document.getElementById(
+    "reminderTitle"
+  ).value = "";
+
+
+  saveReminders();
+
+  renderReminders();
+
+}
+
+
+function deleteReminder(
+  id
+) {
+
+  reminders =
+    reminders.filter(
+      r =>
+        r.id !== id
+    );
+
+
+  saveReminders();
+
+  renderReminders();
+
+}
+
+
+function renderReminders() {
+
+  const list =
+    document.getElementById(
+      "reminderList"
+    );
+
+  list.innerHTML = "";
+
+
+  if (!reminders.length) {
+
+    list.innerHTML =
+      `<div
+        style="padding:20px 0;color:#94a3b8">
+        No reminders yet 🔔
+       </div>`;
+
+    return;
+
+  }
+
+
+  reminders
+    .sort(
+      (a,b) =>
+        new Date(
+          `${a.date}T${a.time}`
+        )
+        -
+        new Date(
+          `${b.date}T${b.time}`
+        )
+    )
+    .forEach(
+      reminder => {
+
+        const div =
+          document.createElement(
+            "div"
+          );
+
+        div.className =
+          "reminder";
+
+
+        div.innerHTML = `
+
+          <div>
+
+            <div class="reminder-title">
+
+              🔔
+              ${escapeHTML(
+                reminder.title
+              )}
+
+            </div>
+
+            <div class="reminder-time">
+
+              ${reminder.date}
+              ·
+              ${reminder.time}
+
+            </div>
+
+          </div>
+
+          <div>
+
+            <div
+              class="reminder-countdown"
+              id="count-${reminder.id}">
+
+              Calculating...
+
+            </div>
+
+            <button
+              class="delete-btn"
+              onclick="deleteReminder(${reminder.id})">
+
+              ×
+
+            </button>
+
+          </div>
+
+        `;
+
+
+        list.appendChild(div);
+
+      }
+    );
+
+
+  updateReminderCountdowns();
+
+}
+
+
+renderReminders();
+
+
+/* =========================================================
+   REMINDER COUNTDOWN
+========================================================= */
+
+function updateReminderCountdowns() {
+
+  reminders.forEach(
+    reminder => {
+
+      const target =
+        new Date(
+          `${reminder.date}T${reminder.time}`
+        );
+
+      const now =
+        new Date();
+
+      const diff =
+        target - now;
+
+
+      const element =
+        document.getElementById(
+          `count-${reminder.id}`
+        );
+
+
+      if (!element)
+        return;
+
+
+      if (diff <= 0) {
+
+        element.textContent =
+          "Due now";
+
+        return;
+
+      }
+
+
+      const days =
+        Math.floor(
+          diff /
+          86400000
+        );
+
+
+      const hours =
+        Math.floor(
+          (diff %
+          86400000) /
+          3600000
+        );
+
+
+      const minutes =
+        Math.floor(
+          (diff %
+          3600000) /
+          60000
+        );
+
+
+      element.textContent =
+        days > 0
+          ? `${days}d ${hours}h`
+          : `${hours}h ${minutes}m`;
+
+    }
+  );
+
+}
+
+
+setInterval(
+  updateReminderCountdowns,
+  1000
+);
+
+
+/* =========================================================
+   BROWSER NOTIFICATIONS
+========================================================= */
+
+function requestNotifications() {
+
+  if (
+    "Notification" in window &&
+    Notification.permission ===
+    "default"
+  ) {
+
+    Notification.requestPermission();
+
+  }
+
+}
+
+
+document.addEventListener(
+  "click",
+  requestNotifications,
+  { once: true }
+);
+
+
+setInterval(
+  () => {
+
+    const now =
+      new Date();
+
+
+    reminders.forEach(
+      reminder => {
+
+        const target =
+          new Date(
+            `${reminder.date}T${reminder.time}`
+          );
+
+
+        const difference =
+          Math.abs(
+            target - now
+          );
+
+
+        if (
+          target <= now &&
+          difference < 1500
+        ) {
+
+          if (
+            "Notification" in window &&
+            Notification.permission ===
+            "granted"
+          ) {
+
+            new Notification(
+              "🏠 Home Reminder",
+              {
+                body:
+                  reminder.title
+              }
+            );
+
+          }
+
+        }
+
+      }
+    );
+
+  },
+  1000
+);
+
+
+/* =========================================================
+   BIRTHDAYS & ANNIVERSARIES
+========================================================= */
+
+const birthdays = [
+  { name: "Aayan", month: 1, day: 7, emoji: "👦" },
+  { name: "Zayan", month: 1, day: 22, emoji: "👦" },
+  { name: "Shabana", month: 10, day: 13, emoji: "👩" },
+  { name: "Haji", month: 5, day: 10, emoji: "👨" },
+  { name: "Awad", month: 6, day: 22, emoji: "👨" },
+  { name: "Ruhi", month: 4, day: 9, emoji: "👩" },
+  { name: "Imtiyaz", month: 4, day: 7, emoji: "👨" },
+  { name: "Arshad", month: 4, day: 2, emoji: "👨" },
+  { name: "Hyder", month: 12, day: 12, emoji: "👨" },
+  { name: "Asma", month: 12, day: 13, emoji: "👩" },
+  { name: "Imad", month: 12, day: 6, emoji: "👨" },
+  { name: "Izhan", month: 11, day: 5, emoji: "👦" },
+  { name: "Uzair", month: 4, day: 14, emoji: "👦" },
+  { name: "Ruksana", month: 11, day: 25, emoji: "👩" }
+];
+
+const anniversaries = [
+  { couple: "Hyder & Asma", month: 8, day: 3, emoji: "💑" },
+  { couple: "Nannaba & Nannimi", month: 5, day: 9, emoji: "👫" },
+  { couple: "Haji & Shabbu", month: 12, day: 29, emoji: "👫" },
+  { couple: "Rafi & Ruksana", month: 12, day: 17, emoji: "👫" },
+  { couple: "Imtiyaz & Ruhi", month: 12, day: 16, emoji: "💑" }
+];
+
+
+function calculateDaysUntil(month, day) {
+
+  const today = new Date();
+
+  const currentYear =
+    today.getFullYear();
+
+  let celebrationDate =
+    new Date(
+      currentYear,
+      month - 1,
+      day
+    );
+
+
+  if (celebrationDate < today) {
+
+    celebrationDate =
+      new Date(
+        currentYear + 1,
+        month - 1,
+        day
+      );
+
+  }
+
+
+  const difference =
+    celebrationDate - today;
+
+  const days =
+    Math.ceil(
+      difference /
+      (1000 * 60 * 60 * 24)
+    );
+
+
+  return {
+    days,
+    date: celebrationDate,
+    isToday:
+      today.getDate() === day &&
+      today.getMonth() === month - 1
+  };
+
+}
+
+
+function formatBirthdayDate(month, day) {
+
+  return new Intl.DateTimeFormat(
+    "en-US",
+    {
+      month: "short",
+      day: "numeric"
+    }
+  ).format(
+    new Date(2026, month - 1, day)
+  );
+
+}
+
+
+function renderBirthdays() {
+
+  const upcomingContainer =
+    document.getElementById(
+      "birthdayUpcoming"
+    );
+
+  const listContainer =
+    document.getElementById(
+      "birthdayList"
+    );
+
+
+  const allCelebrations = [
+
+    ...birthdays.map(
+      b => ({
+        ...b,
+        type: "birthday"
+      })
+    ),
+
+    ...anniversaries.map(
+      a => ({
+        ...a,
+        type: "anniversary"
+      })
+    )
+
+  ];
+
+
+  const withCountdowns =
+    allCelebrations.map(
+      item => {
+
+        const daysUntil =
+          calculateDaysUntil(
+            item.month,
+            item.day
+          );
+
+        return {
+          ...item,
+          ...daysUntil
+        };
+
+      }
+    );
+
+
+  const sorted =
+    withCountdowns.sort(
+      (a, b) =>
+        a.days - b.days
+    );
+
+
+  /* Render upcoming cards (next 5) */
+
+  upcomingContainer.innerHTML = "";
+
+
+  sorted.slice(0, 5).forEach(
+    item => {
+
+      const card =
+        document.createElement(
+          "div"
+        );
+
+      card.className =
+        `birthday-card ${
+          item.isToday
+            ? "today"
+            : ""
+        }`;
+
+
+      const displayName =
+        item.type === "birthday"
+          ? item.name
+          : item.couple;
+
+
+      const dateStr =
+        formatBirthdayDate(
+          item.month,
+          item.day
+        );
+
+
+      let countdownText =
+        item.isToday
+          ? "🎉 TODAY!"
+          : item.days === 1
+          ? "Tomorrow"
+          : `${item.days}d left`;
+
+
+      card.innerHTML = `
+
+        <span class="birthday-emoji">
+          ${item.emoji}
+        </span>
+
+        <div class="birthday-name">
+          ${displayName}
+        </div>
+
+        <div class="birthday-date">
+          ${dateStr}
+        </div>
+
+        <div class="birthday-countdown">
+          ${countdownText}
+        </div>
+
+      `;
+
+
+      upcomingContainer.appendChild(
+        card
+      );
+
+    }
+  );
+
+
+  /* Render full list */
+
+  listContainer.innerHTML = "";
+
+
+  if (!sorted.length) {
+
+    listContainer.innerHTML =
+      `<div
+        style="padding:20px 0;color:#94a3b8;text-align:center">
+        No celebrations found
+       </div>`;
+
+    return;
+
+  }
+
+
+  sorted.forEach(
+    item => {
+
+      const displayName =
+        item.type === "birthday"
+          ? item.name
+          : item.couple;
+
+
+      const dateStr =
+        formatBirthdayDate(
+          item.month,
+          item.day
+        );
+
+
+      let countdownText =
+        item.isToday
+          ? "🎉 TODAY!"
+          : item.days === 1
+          ? "Tomorrow"
+          : `${item.days}d`;
+
+
+      const div =
+        document.createElement(
+          "div"
+        );
+
+      div.className =
+        `birthday-item ${
+          item.isToday
+            ? "today"
+            : ""
+        }`;
+
+
+      div.innerHTML = `
+
+        <div class="birthday-item-left">
+
+          <span
+            class="birthday-item-emoji">
+            ${item.emoji}
+          </span>
+
+          <div
+            class="birthday-item-info">
+
+            <div
+              class="birthday-item-name">
+              ${displayName}
+            </div>
+
+            <div
+              class="birthday-item-date">
+              ${dateStr}
+            </div>
+
+          </div>
+
+        </div>
+
+        <div
+          class="birthday-item-countdown">
+          ${countdownText}
+        </div>
+
+      `;
+
+
+      listContainer.appendChild(div);
+
+    }
+  );
+
+}
+
+
+renderBirthdays();
+
+
+setInterval(
+  renderBirthdays,
+  60000
+);
+
+
+/* =========================================================
+   ENTER KEY SUPPORT
+========================================================= */
+
+document
+  .getElementById("todoInput")
+  .addEventListener(
+    "keydown",
+    event => {
+
+      if (
+        event.key === "Enter"
+      ) {
+
+        addTodo();
+
+      }
+
+    }
+  );
+
+
+document
+  .getElementById("shoppingInput")
+  .addEventListener(
+    "keydown",
+    event => {
+
+      if (
+        event.key === "Enter"
+      ) {
+
+        addShopping();
+
+      }
+
+    }
+  );
+
+
+document
+  .getElementById("reminderTitle")
+  .addEventListener(
+    "keydown",
+    event => {
+
+      if (
+        event.key === "Enter"
+      ) {
+
+        addReminder();
+
+      }
+
+    }
+  );
+
+
+/* =========================================================
+   HTML ESCAPE
+========================================================= */
+
+function escapeHTML(
+  value
+) {
+
+  const div =
+    document.createElement(
+      "div"
+    );
+
+  div.textContent =
+    value;
+
+  return div.innerHTML;
+
+}
+
+</script>
+
+</body>
+</html>
